@@ -40,16 +40,13 @@ function AppContent() {
             <ScrollToTop />
 
             {renderNavbar()}
-            <br />
-            <br />
-            <div className="pages">
-                <Routes>
-                    <Route path="/" element={<LandingPage />} />
-                    <Route path="/dashboard" element={<Dashboard />} />
-                    <Route path="/music" element={<MusicPlayer />} />
-                    <Route path="*" element={<PagenotFound />} />
-                </Routes>
-            </div>
+
+            <Routes>
+                <Route path="/" element={<LandingPage />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/music" element={<MusicPlayer />} />
+                <Route path="*" element={<PagenotFound />} />
+            </Routes>
         </>
     );
 }

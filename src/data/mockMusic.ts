@@ -2,6 +2,7 @@ import { MusicState } from "../types/music";
 
 export const mockMusicState: MusicState = {
   isPlaying: true,
+  currentTime: 45,
   connection: {
     guildName: "ShipGirls Community",
     musicServerName: "server1",

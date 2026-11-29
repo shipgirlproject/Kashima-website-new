@@ -24,7 +24,7 @@ const Configuration: React.FC = () => {
   const channels = mockChannels;
 
   return (
-    <div className="p-6 pb-24 text-gray-900 dark:text-white">
+    <div className="mt-[3rem] p-6 pb-24 text-gray-900 dark:text-white">
       <h1 className="text-3xl font-bold mb-6">Configuration Settings</h1>
 
       <SettingsSection title="General Settings">

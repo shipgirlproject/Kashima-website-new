@@ -11,7 +11,7 @@ interface Props {
 }
 
 export default function MusicMobile({ onToggleQueue, isQueueOpen }: Props) {
-  const { now, isPlaying, setIsPlaying, next, connection } = useMusic();
+  const { now, isPlaying, currentTime, seekTo, setIsPlaying, next, connection } = useMusic();
   const [showVolume, setShowVolume] = useState(false);
 
   return (
@@ -61,12 +61,12 @@ export default function MusicMobile({ onToggleQueue, isQueueOpen }: Props) {
             type="range" 
             className="w-full cursor-pointer accent-pink-500 h-1" 
             min="0" 
-            max="100" 
-            value={now ? 30 : 0} 
-            readOnly 
+            max={now?.duration || 100} 
+            value={now ? currentTime : 0} 
+            onChange={(e) => seekTo(Number(e.target.value))}
           />
           <div className="flex justify-between text-[11px] text-gray-400 mt-1">
-            <span>{formatTime(0)}</span>
+            <span>{formatTime(now ? currentTime : 0)}</span>
             <span>{formatTime(now?.duration || 0)}</span>
           </div>
         </div>

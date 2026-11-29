@@ -17,5 +17,6 @@ export interface MusicState {
   now: Track | null;
   queue: Track[];
   isPlaying: boolean;
+  currentTime: number;
   connection: MusicConnection;
 }

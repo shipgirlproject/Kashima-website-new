@@ -7,6 +7,8 @@ import Testimonials from "../components/testimonialSlider"
 function LandingPage () {
     return (
       <div>
+        <br />
+        <br />
         <Hero/>
         <Testimonials />
         <Features/>

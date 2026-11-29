@@ -10,7 +10,7 @@ interface Props {
 }
 
 export default function MusicCompact({ onToggleQueue, isQueueOpen }: Props) {
-  const { now, isPlaying, setIsPlaying, next } = useMusic();
+  const { now, isPlaying, currentTime, seekTo, setIsPlaying, next } = useMusic();
   const [showConnectionInfo, setShowConnectionInfo] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
 
@@ -42,15 +42,15 @@ export default function MusicCompact({ onToggleQueue, isQueueOpen }: Props) {
           </div>
           <div className="flex items-center w-full gap-2">
             <span className="text-[11px] text-gray-400 min-w-[30px] text-right shrink-0">
-              {formatTime(0)}
+              {formatTime(now ? currentTime : 0)}
             </span>
             <input 
               type="range" 
               min="0" 
-              max="100" 
-              value={now ? 30 : 0} 
+              max={now?.duration || 100} 
+              value={now ? currentTime : 0} 
+              onChange={(e) => seekTo(Number(e.target.value))}
               className="w-full accent-pink-500 h-1 cursor-pointer" 
-              readOnly 
             />
             <span className="text-[11px] text-gray-400 min-w-[30px] text-left shrink-0">
               {formatTime(now?.duration || 0)}
