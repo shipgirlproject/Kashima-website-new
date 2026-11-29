@@ -8,7 +8,8 @@ import PagenotFound from './pages/PagenotFound';
 import Navbar from './components/Navbar';
 import Navbar2 from './components/Navbar2';
 import Dashboard from './pages/Dashboard';
-import Music from './components/Music';
+import MusicPlayer from './components/music/player/MusicPlayer';
+import { MusicProvider } from './context/MusicContext';
 
 function ScrollToTop() {
     const location = useLocation();
@@ -45,7 +46,7 @@ function AppContent() {
                 <Routes>
                     <Route path="/" element={<LandingPage />} />
                     <Route path="/dashboard" element={<Dashboard />} />
-                    <Route path="/music" element={<Music />} />
+                    <Route path="/music" element={<MusicPlayer />} />
                     <Route path="*" element={<PagenotFound />} />
                 </Routes>
             </div>
@@ -58,7 +59,9 @@ function App() {
         <BrowserRouter>
             <SettingsProvider>
                 <EmojiProvider>
+                    <MusicProvider>
                     <AppContent />
+                    </MusicProvider>
                 </EmojiProvider>
             </SettingsProvider>
         </BrowserRouter>

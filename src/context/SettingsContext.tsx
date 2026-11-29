@@ -1,72 +1,72 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from "react";
-
-interface Settings {
-    afk: boolean;
-    welcomeMessage: string;
-    welcomeChannel: string;
-    moderationChannel: string;
-    guildChannel: string;
-    messageChannel: string;
-    memberChannel: string;
-    suggestionChannel: string;
-    starboardChannel: string;
-    starboardReactionCount: string;
-    starboardEmoji: string;
-    suggestionEmojiApprove: string;
-    suggestionEmojiNo: string;
-}
+import { createContext, useContext, useState, ReactNode } from "react";
+import { GuildSettings, SettingsSection } from "../types/settings";
+import { mockSettings } from "../data/mockData";
 
 interface SettingsContextType {
-    settings: Settings;
-    setSettings: React.Dispatch<React.SetStateAction<Settings>>;
-    handleToggle: (key: keyof Settings) => void;
-    handleSelectChange: (key: keyof Settings, value: string) => void;
+  settings: GuildSettings;
+  setSettings: React.Dispatch<React.SetStateAction<GuildSettings>>;
+  updateSetting: <S extends SettingsSection, K extends keyof GuildSettings[S]>(
+    section: S,
+    key: K,
+    value: GuildSettings[S][K]
+  ) => void;
+  saveSettings: () => Promise<void>;
+  resetSettings: () => void;
+  isDirty: boolean; 
 }
 
 const SettingsContext = createContext<SettingsContextType | undefined>(undefined);
 
+const clone = (obj: any) => JSON.parse(JSON.stringify(obj));
+
 export function SettingsProvider({ children }: { children: ReactNode }) {
-    const [settings, setSettings] = useState<Settings>({
-        afk: true,
-        welcomeMessage: "Welcome to the server!",
-        welcomeChannel: "general",
-        moderationChannel: "general",
-        guildChannel: "general",
-        messageChannel: "general",
-        memberChannel: "general",
-        suggestionChannel: "general",
-        starboardChannel: "general",
-        starboardReactionCount: "3",
-        starboardEmoji: "⭐",
-        suggestionEmojiApprove: "✅",
-        suggestionEmojiNo: "❎"
-    });
+  const [originalSettings, setOriginalSettings] = useState<GuildSettings>(() => 
+    clone(mockSettings)
+  );
 
-    const handleToggle = (key: keyof Settings) => {
-        setSettings((prev) => ({
-            ...prev,
-            [key]: typeof prev[key] === "boolean" ? !prev[key] : prev[key],
-        }));
-    };
+  const [settings, setSettings] = useState<GuildSettings>(() => 
+    clone(mockSettings)
+  );
 
-    const handleSelectChange = (key: keyof Settings, value: string) => {
-        setSettings((prev) => ({
-            ...prev,
-            [key]: value,
-        }));
-    };
+  const isDirty = JSON.stringify(settings) !== JSON.stringify(originalSettings);
 
-    return (
-        <SettingsContext.Provider value={{ settings, setSettings, handleToggle, handleSelectChange }}>
-            {children}
-        </SettingsContext.Provider>
-    );
+  const updateSetting: SettingsContextType["updateSetting"] = (section, key, value) => {
+    setSettings((prev) => ({
+      ...prev,
+      [section]: { ...prev[section], [key]: value },
+    }));
+  };
+
+  const saveSettings = async () => {
+    console.log("Saving settings:", JSON.stringify(settings, null, 2));
+    // todo: no api yet
+    setOriginalSettings(clone(settings));
+  };
+
+  const resetSettings = () => {
+    setSettings(clone(originalSettings)); 
+  };
+
+  return (
+    <SettingsContext.Provider 
+      value={{ 
+        settings, 
+        setSettings, 
+        updateSetting, 
+        saveSettings, 
+        resetSettings,
+        isDirty 
+      }}
+    >
+      {children}
+    </SettingsContext.Provider>
+  );
 }
 
 export function useSettings() {
-    const context = useContext(SettingsContext);
-    if (!context) {
-        throw new Error("useSettings must be used within a SettingsProvider");
-    }
-    return context;
+  const context = useContext(SettingsContext);
+  if (!context) {
+    throw new Error("useSettings must be used within a SettingsProvider");
+  }
+  return context;
 }

@@ -9,7 +9,7 @@ const Features = () => {
 
                 {/* Decorative HR */}
                 <div className="relative w-full mb-12">
-                    <div className="h-[2px] bg-gradient-to-r from-transparent via-[#a3a4a5] to-transparent mx-auto w-2/3"></div>
+                    <div className="h-[1px] bg-white/10 mx-auto w-full max-w-6xl" />
                 </div>
 
                 {/* Section Content */}
@@ -33,7 +33,7 @@ const Features = () => {
 
                 {/* Decorative HR */}
                 <div className="relative w-full mt-12 mb-12">
-                    <div className="h-[2px] bg-gradient-to-r from-transparent via-[#a3a4a5] to-transparent mx-auto w-2/3"></div>
+                    <div className="h-[1px] bg-white/10 mx-auto w-full max-w-6xl" />
                 </div>
 
                 {/* Section Content */}
@@ -59,7 +59,7 @@ const Features = () => {
 
                 {/* Decorative HR */}
                 <div className="relative w-full mb-12">
-                    <div className="h-[2px] bg-gradient-to-r from-transparent via-[#a3a4a5] to-transparent mx-auto w-2/3"></div>
+                    <div className="h-[1px] bg-white/10 mx-auto w-full max-w-6xl" />
                 </div>
 
                 {/* Section Content */}
@@ -82,7 +82,7 @@ const Features = () => {
 
                 {/* Decorative HR */}
                 <div className="relative w-full mt-12 mb-12">
-                    <div className="h-[2px] bg-gradient-to-r from-transparent via-[#a3a4a5] to-transparent mx-auto w-2/3"></div>
+                    <div className="h-[1px] bg-white/10 mx-auto w-full max-w-6xl" />
                 </div>
 
                 {/* Section Content */}
@@ -105,7 +105,7 @@ const Features = () => {
 
                 {/* Decorative HR */}
                 <div className="relative w-full mb-12">
-                    <div className="h-[2px] bg-gradient-to-r from-transparent via-[#a3a4a5] to-transparent mx-auto w-2/3"></div>
+                    <div className="h-[1px] bg-white/10 mx-auto w-full max-w-6xl" />
                 </div>
 
                 {/* Section Content */}

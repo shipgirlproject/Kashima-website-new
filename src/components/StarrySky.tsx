@@ -1,7 +1,14 @@
 import React, { useEffect, useState } from 'react';
 
+interface Star {
+  size: number;
+  left: number;
+  top: number;
+  opacity: number;
+}
+
 const StarrySky = () => {
-  const [stars, setStars] = useState([]);
+  const [stars, setStars] = useState<Star[]>([]);
 
   useEffect(() => {
     const generateStars = () => {
@@ -19,7 +26,7 @@ const StarrySky = () => {
         };
       });
 
-      setStars(generatedStars);
+      setStars(generatedStars); 
     };
 
     generateStars(); 
