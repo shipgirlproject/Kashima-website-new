@@ -37,3 +37,56 @@ export const mockChannels: Channel[] = [
   { id: "777777777777777777", name: "starboard", type: "text" },
   { id: "888888888888888888", name: "general", type: "text" },
 ];
+
+export const mockServers = [
+  {
+    id: "123456789012345678",
+    name: "ShipGirls Community",
+    icon: "null",
+  },
+  {
+    id: "987654321098765432",
+    name: "Day Dream Cafe",
+    icon: null,
+  },
+  {
+    id: "111222333444555666",
+    name: "Server 1",
+    icon: null,
+  },
+  {
+    id: "111222333444555666",
+    name: "Server 1",
+    icon: null,
+  },
+  {
+    id: "111222333444555666",
+    name: "Server 1",
+    icon: null,
+  },
+  {
+    id: "111222333444555666",
+    name: "Server 1",
+    icon: null,
+  },
+  {
+    id: "111222333444555666",
+    name: "Server 1",
+    icon: null,
+  },
+  {
+    id: "111222333444555666",
+    name: "Server 1",
+    icon: null,
+  },
+  {
+    id: "111222333444555666",
+    name: "Server 1",
+    icon: null,
+  },
+  {
+    id: "111222333444555666",
+    name: "Server 1",
+    icon: null,
+  },
+];

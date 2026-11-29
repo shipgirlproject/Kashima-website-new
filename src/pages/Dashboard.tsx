@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useParams, useLocation } from "react-router-dom";
 import Configuration from "../components/Configuration";
 import { GearIcon, MusicIcon } from "../components/Icons";
 
 function Dashboard() {
-    const [activeSection, setActiveSection] = useState("configuration");
+    const { serverId } = useParams<{ serverId: string }>();
+    const location = useLocation();
+    const navigate = useNavigate();
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
@@ -18,10 +20,6 @@ function Dashboard() {
         window.addEventListener("resize", handleResize);
         return () => window.removeEventListener("resize", handleResize);
     }, []);
-
-    const sections = {
-        configuration: "Config Content"
-    }
 
     return (
         <div>
@@ -56,7 +54,7 @@ function Dashboard() {
                                     <p>elikajiwara</p>
                                 </div>
                                 <ul className="py-1 text-sm text-gray-700 dark:text-gray-200">
-                                    <li><Link to="/dashboard" className="block px-4 py-2 hover:bg-[#313338] hover:font-semibold">Logout</Link></li>
+                                    <li><Link to="/" className="block px-4 py-2 hover:bg-[#313338] hover:font-semibold">Logout</Link></li>
                                 </ul>
                             </div>
                         )}
@@ -67,7 +65,7 @@ function Dashboard() {
             <aside className={`fixed top-0 left-0 z-40 w-64 h-screen pt-20 transition-transform ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"} bg-white border-r border-gray-200 sm:translate-x-0 dark:bg-[#121214] dark:border-[#121214] shadow-md`}>
                 <div className="h-full px-3 pb-4 text-white overflow-y-auto">
                     <ul className="space-y-2 font-medium">
-                        <li><Link to="" className="text-[#81828a] hover:text-white flex items-center p-2 hover:bg-[#313338] rounded-md hover:font-semibold">
+                        <li><Link to="/dashboard" className="text-white bg-[#313338] font-semibold flex items-center p-2 hover:bg-[#313338] rounded-md hover:font-semibold">
                         <GearIcon/> <p className="pl-2">Settings</p></Link> </li>
                         <li><Link to="/music" className="text-[#81828a] hover:text-white flex items-center p-2 hover:bg-[#313338] rounded-md hover:font-semibold">
                         <MusicIcon /> <p className="pl-2">Music Dashboard</p> </Link> </li>
@@ -75,8 +73,8 @@ function Dashboard() {
                 </div>
             </aside>
 
-            {/* Content Area for Configuration */}
-            <main className="bg-[#1a1a1e] p-4 sm:ml-64 mt-15">
+            {/* Content Area */}
+            <main className="bg-[#1a1a1e] min-h-screen max-w-full p-4 sm:ml-64 mt-15 overflow-hidden">
                 <Configuration />
             </main>
         </div>

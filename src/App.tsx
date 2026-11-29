@@ -27,7 +27,7 @@ function AppContent() {
     const renderNavbar = () => {
         if (location.pathname === '/') {
             return <Navbar2 />;
-        } else if (location.pathname === '/dashboard' || location.pathname === '/music') {
+        } else if ((location.pathname.startsWith('/dashboard') || location.pathname === '/music')) {
             return null;
         } else {
             return <Navbar />;
@@ -44,6 +44,7 @@ function AppContent() {
             <Routes>
                 <Route path="/" element={<LandingPage />} />
                 <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/dashboard/:serverId" element={<Dashboard />} />
                 <Route path="/music" element={<MusicPlayer />} />
                 <Route path="*" element={<PagenotFound />} />
             </Routes>
